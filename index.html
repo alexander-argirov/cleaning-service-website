@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- OpenStreetMap's tile policy requires an accurate Referer. Do not tighten this. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://nominatim.openstreetmap.org https://tile.openstreetmap.org; base-uri 'none'; object-src 'none'">
+  <title>PureSpace Cleaning | Home and office cleaning in Sofia (portfolio demo)</title>
+  <meta name="description" content="Portfolio demo of a cleaning company in Sofia: coverage map, instant quote calculator and simulated booking calendar. PureSpace Cleaning is not a real business.">
+  <meta name="theme-color" content="#072a20">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PureSpace Cleaning (portfolio demo)">
+  <meta property="og:description" content="Coverage map, quote calculator and simulated booking for a demo cleaning company.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="planner.css">
+  <script src="config.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="pricing.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="js/coverage.js" defer></script>
+  <script src="js/quote.js" defer></script>
+  <script src="js/booking.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/planner.js" defer></script>
+  <script src="js/map.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav-wrap">
+    <div class="nav-pill">
+      <a class="logo" href="#top"><img src="assets/img/favicon.svg" alt="" width="32" height="32"><span data-text="name">PureSpace Cleaning</span></a>
+      <button class="lang" type="button" data-no-i18n aria-label="БГ, превключване на български">БГ</button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#coverage">Coverage</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="button small" href="#planner">Build your quote</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="slides" role="group" aria-roledescription="carousel" aria-label="Interiors">
+        <figure class="slide active" data-caption="Kitchens"><img src="assets/img/hero-island-lg.webp" srcset="assets/img/hero-island-sm.webp 800w, assets/img/hero-island-lg.webp 1920w" sizes="100vw" alt="Large white kitchen with a central island and pendant lights" width="1920" height="1280" fetchpriority="high"></figure>
+        <figure class="slide" data-caption="Apartments" aria-hidden="true"><img src="assets/img/hero-loft-lg.webp" srcset="assets/img/hero-loft-sm.webp 800w, assets/img/hero-loft-lg.webp 1920w" sizes="100vw" alt="Modern apartment kitchen with bar stools" width="1920" height="1275" loading="lazy"></figure>
+        <figure class="slide" data-caption="Living spaces" aria-hidden="true"><img src="assets/img/living-room-lg.webp" srcset="assets/img/living-room-sm.webp 560w, assets/img/living-room-lg.webp 1024w" sizes="100vw" alt="Bright living room with a white sofa and large windows" width="1024" height="683" loading="lazy"></figure>
+      </div>
+      <div class="hero-content">
+        <p class="demo-tag">Portfolio demo · not a real company</p>
+        <h1 id="hero-title">Rooms that <em>breathe</em> again.</h1>
+        <p class="hero-lead">Considered home and office cleaning in <span data-text="city">Sofia</span>, planned around your space and priced before you book.</p>
+        <p class="actions">
+          <a class="button" href="#planner">Build your quote</a>
+          <a class="button line" href="#coverage">Check your address</a>
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="slide-label"><span class="slide-index">01</span> <span class="slide-caption" data-no-i18n>Kitchens</span></p>
+        <div class="slide-controls">
+          <button type="button" data-slide="-1" aria-label="Previous image">←</button>
+          <button type="button" data-slide="1" aria-label="Next image">→</button>
+          <button type="button" class="pause" aria-label="Pause slideshow">❚❚</button>
+        </div>
+        <span class="progress" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div>
+      <span>Regular upkeep</span><span>Deep cleaning</span><span>Move-in &amp; move-out</span><span>Small offices</span><span>Regular upkeep</span><span>Deep cleaning</span><span>Move-in &amp; move-out</span><span>Small offices</span>
+    </div></div>
+
+    <section class="manifesto" id="about" aria-labelledby="about-title">
+      <div class="manifesto-text reveal">
+        <p class="kicker">Our approach</p>
+        <h2 id="about-title">You should know what gets cleaned <em>before</em> anyone rings the bell.</h2>
+        <p>Every visit starts from a written checklist: your priorities, your no-go areas and the surfaces that need a gentler hand.</p>
+      </div>
+      <div class="collage">
+        <img class="c1" data-parallax="0.06" src="assets/img/kitchen-lg.webp" srcset="assets/img/kitchen-sm.webp 560w, assets/img/kitchen-lg.webp 960w" sizes="(max-width: 800px) 90vw, 50vw" width="960" height="640" loading="lazy" alt="Spotless farmhouse sink below a bay window">
+        <img class="c2" data-parallax="-0.1" src="assets/img/cleaning-surface-lg.webp" srcset="assets/img/cleaning-surface-sm.webp 560w, assets/img/cleaning-surface-lg.webp 1024w" sizes="(max-width: 800px) 70vw, 30vw" width="1024" height="597" loading="lazy" alt="Gloved hand wiping a counter with a sponge">
+      </div>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <header class="section-head reveal">
+        <p class="kicker">Services</p>
+        <h2 id="services-title">Five ways to <em>reset</em> a space</h2>
+      </header>
+      <div class="panels">
+        <article class="panel">
+          <img src="assets/img/living-room-lg.webp" width="1024" height="683" loading="lazy" alt="">
+          <div><span>01</span><h3>Regular home cleaning</h3><p>Weekly or fortnightly upkeep of kitchens, bathrooms, floors and surfaces.</p><a href="#planner" data-service="regular">Price this service<span class="sr-only">: regular home cleaning</span> →</a></div>
+        </article>
+        <article class="panel">
+          <img src="assets/img/cleaning-surface-lg.webp" width="1024" height="597" loading="lazy" alt="">
+          <div><span>02</span><h3>Deep cleaning</h3><p>A detailed one-off visit for build-up, edges, fittings and hard-to-reach spots.</p><a href="#planner" data-service="deep">Price this service<span class="sr-only">: deep cleaning</span> →</a></div>
+        </article>
+        <article class="panel">
+          <img src="assets/img/floor-lg.webp" width="1024" height="683" loading="lazy" alt="">
+          <div><span>03</span><h3>Move-in &amp; move-out</h3><p>Empty-property cleaning, including cupboards and appliances on request.</p><a href="#planner" data-service="move">Price this service<span class="sr-only">: move-in and move-out</span> →</a></div>
+        </article>
+        <article class="panel">
+          <img src="assets/img/office-lg.webp" width="1024" height="683" loading="lazy" alt="">
+          <div><span>04</span><h3>Small office cleaning</h3><p>Desks, shared kitchens and washrooms, scheduled around working hours.</p><a href="#planner" data-service="office">Price this service<span class="sr-only">: small office cleaning</span> →</a></div>
+        </article>
+        <article class="panel">
+          <img src="assets/img/job-windows-sm.webp" srcset="assets/img/job-windows-sm.webp 640w, assets/img/job-windows-lg.webp 1280w" sizes="(max-width: 900px) 100vw, 40vw" width="640" height="427" loading="lazy" alt="">
+          <div><span>05</span><h3>Post-construction cleaning</h3><p>Dust, residue and splashes left after building or renovation work.</p><a href="#planner" data-service="construction">Price this service<span class="sr-only">: post-construction cleaning</span> →</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="section-head reveal"><p class="kicker">On the job</p><h2 id="work-title">Hands, tools and <em>care</em></h2></header>
+      <div class="work-grid">
+        <figure class="w1 reveal"><img src="assets/img/job-windows-lg.webp" srcset="assets/img/job-windows-sm.webp 640w, assets/img/job-windows-lg.webp 1280w" sizes="(max-width: 800px) 92vw, 40vw" width="1280" height="853" loading="lazy" alt="Two cleaners on ropes washing a building facade and windows"><figcaption>Exterior glass</figcaption></figure>
+        <figure class="w2 reveal"><img src="assets/img/job-vacuum-lg.webp" srcset="assets/img/job-vacuum-sm.webp 640w, assets/img/job-vacuum-lg.webp 1280w" sizes="(max-width: 800px) 92vw, 40vw" width="1280" height="853" loading="lazy" alt="A person in an apron using a handheld vacuum on a kitchen counter"><figcaption>Crumbs and corners</figcaption></figure>
+        <figure class="w3 reveal"><img src="assets/img/job-floor-lg.webp" srcset="assets/img/job-floor-sm.webp 640w, assets/img/job-floor-lg.webp 1280w" sizes="(max-width: 800px) 92vw, 40vw" width="1280" height="853" loading="lazy" alt="A flat mop on a wooden floor"><figcaption>Floor care</figcaption></figure>
+      </div>
+      <p class="fine">Stock photographs for illustration. The people shown are not PureSpace staff.</p>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-title">
+      <header class="section-head reveal">
+        <p class="kicker">Before / after</p>
+        <h2 id="results-title">Drag the light <em>back in</em></h2>
+      </header>
+      <div class="compare-tabs" role="group" aria-label="Choose a comparison">
+        <button type="button" data-compare="kitchen" aria-pressed="true">Kitchen</button>
+        <button type="button" data-compare="bathroom" aria-pressed="false">Bathroom</button>
+        <button type="button" data-compare="upholstery" aria-pressed="false">Upholstery</button>
+      </div>
+      <figure class="compare reveal">
+        <div class="compare-frame">
+          <img src="assets/img/compare-kitchen-after-lg.webp" srcset="assets/img/compare-kitchen-after-sm.webp 640w, assets/img/compare-kitchen-after-lg.webp 1280w" sizes="(max-width: 1200px) 92vw, 1100px" width="1280" height="853" loading="lazy" alt="The cleaned surface in the after view">
+          <div class="before" aria-hidden="true"><img src="assets/img/compare-kitchen-before-lg.webp" srcset="assets/img/compare-kitchen-before-sm.webp 640w, assets/img/compare-kitchen-before-lg.webp 1280w" sizes="(max-width: 1200px) 92vw, 1100px" width="1280" height="853" loading="lazy" alt=""></div>
+          <span class="tag left">Before</span><span class="tag right">After</span>
+          <span class="divider" aria-hidden="true"></span>
+          <label class="sr-only" for="compare-range">Share of the before view shown</label>
+          <input id="compare-range" type="range" min="0" max="100" value="50">
+        </div>
+        <figcaption>Illustration only: the dirt in the “before” view is digitally painted onto the same photo. These are not real jobs or results.</figcaption>
+      </figure>
+    </section>
+
+    <section class="process" id="how" aria-labelledby="how-title">
+      <header class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Three calm <em>steps</em></h2>
+      </header>
+      <ol>
+        <li class="reveal"><h3>Describe the space</h3><p>Check your address, then add rooms, extras and access details.</p></li>
+        <li class="reveal"><h3>Pick a time</h3><p>Choose from simulated slots long enough for your estimated visit.</p></li>
+        <li class="reveal"><h3>Send the request</h3><p>Review the summary and send it as an email draft. A booking would only exist after a reply.</p></li>
+      </ol>
+    </section>
+
+    <section class="coverage" id="coverage" aria-labelledby="coverage-title">
+      <div class="map-shell">
+        <div id="map" role="region" aria-label="Service coverage map of Sofia"></div>
+        <p class="map-notice" id="map-notice" role="status" data-no-i18n hidden></p>
+      </div>
+      <div class="coverage-card">
+        <p class="kicker">Service coverage · simulated</p>
+        <h2 id="coverage-title">Do we reach <em>your door?</em></h2>
+        <form id="coverage-form">
+          <label for="coverage-query">Street address, district or postcode</label>
+          <div class="search-row">
+            <input id="coverage-query" autocomplete="street-address" maxlength="120" placeholder="e.g. 1407 or Lozenets">
+            <button class="button" type="submit">Check</button>
+          </div>
+          <p class="fine">Postcodes and district names are checked in your browser. Street addresses are sent to OpenStreetMap’s Nominatim search when you press Check.</p>
+        </form>
+        <div id="coverage-result" role="status" data-no-i18n></div>
+        <button id="coverage-apply" class="button line dark" type="button" hidden>Use in quote and calendar →</button>
+        <ul class="zones" data-no-i18n></ul>
+        <details class="district-list"><summary>Example districts</summary><ul data-list="areas"></ul></details>
+        <p class="fine">Zones are straight-line demo circles; you can also click the map. Fees and availability are not real.</p>
+      </div>
+    </section>
+
+    <section class="planner-section" id="planner" aria-labelledby="planner-title">
+      <header class="section-head">
+        <p class="kicker">Quote &amp; booking · demo</p>
+        <button class="lang" type="button" data-no-i18n aria-label="БГ, превключване на български">БГ</button>
+        <h2 id="planner-title">Plan your <em>visit</em></h2>
+      </header>
+      <noscript><p class="noscript">The planner needs JavaScript. Please use the email address in the contact section.</p></noscript>
+      <div class="app">
+        <form id="planner-form" novalidate>
+          <ol class="tabs">
+            <li><button type="button" data-goto="0">Space</button></li>
+            <li><button type="button" data-goto="1">Access</button></li>
+            <li><button type="button" data-goto="2">Date</button></li>
+            <li><button type="button" data-goto="3">Review</button></li>
+          </ol>
+
+          <div class="step" data-step="0">
+            <h3 tabindex="-1">Your space</h3>
+            <div class="cols">
+            <div>
+            <fieldset class="pills" data-field="property"><legend>Property type</legend></fieldset>
+            <fieldset class="pills" data-field="service"><legend>Cleaning service</legend></fieldset>
+            <p class="error" id="e-service" data-no-i18n></p>
+            <fieldset class="pills" data-field="extras"><legend>Additional services</legend></fieldset>
+            <fieldset class="pills" data-field="frequency"><legend>How often</legend></fieldset>
+            <p class="error" id="e-frequency" data-no-i18n></p>
+            </div>
+            <div class="fields pair">
+              <label>Size (m²)<input name="size" type="number" inputmode="numeric" min="15" max="600" value="70"><span class="error" id="e-size" data-no-i18n></span></label>
+              <label>Rooms<input name="rooms" type="number" inputmode="numeric" min="1" max="20" value="3"><span class="error" id="e-rooms" data-no-i18n></span></label>
+              <label>Bathrooms<input name="bathrooms" type="number" inputmode="numeric" min="0" max="10" value="1"><span class="error" id="e-bathrooms" data-no-i18n></span></label>
+              <label>Windows to clean<input name="windows" type="number" inputmode="numeric" min="0" max="60" value="0"><span class="error" id="e-windows" data-no-i18n></span></label>
+            </div>
+            </div>
+          </div>
+
+          <div class="step" data-step="1" hidden>
+            <h3 tabindex="-1">Location and access</h3>
+            <div class="fields quad">
+              <label class="span2">Property address<input name="address" autocomplete="street-address" maxlength="160"><span class="error" id="e-address" data-no-i18n></span></label>
+              <label>Postcode<input name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4"><span class="error" id="e-postcode" data-no-i18n></span></label>
+              <label>Service area<select name="district"></select><span class="error" id="e-district" data-no-i18n></span></label>
+              <label>Floor (0 = ground)<input name="floor" type="number" min="-2" max="50" value="1"><span class="error" id="e-floor" data-no-i18n></span></label>
+              <fieldset class="pills" data-field="elevator"><legend>Elevator available?</legend></fieldset>
+              <fieldset class="pills span2" data-field="equipmentFits"><legend>Does professional cleaning equipment fit in the elevator?</legend></fieldset>
+              <label>Parking<select name="parking"></select></label>
+              <label>Parking to entrance (m)<input name="distance" type="number" inputmode="numeric" min="0" max="500" value="0"><span class="error" id="e-distance" data-no-i18n></span></label>
+              <label class="span2">Access instructions (optional)<textarea name="accessNotes" rows="3" maxlength="400" placeholder="Door code, entrance, gate, where to unload…"></textarea></label>
+            </div>
+          </div>
+
+          <div class="step" data-step="2" hidden>
+            <h3 tabindex="-1">Choose a date</h3>
+            <p class="simulated">Simulated availability: these are not real appointments.</p>
+            <p id="calendar-note" role="status" data-no-i18n></p>
+            <div class="cols">
+            <div class="calendar">
+              <button type="button" class="button line dark small" data-earliest>Find earliest available date</button>
+              <p id="earliest-note" role="status" data-no-i18n></p>
+              <div class="month-bar"><button type="button" data-month="-1" aria-label="Previous month">←</button><strong id="month-title" aria-live="polite" data-no-i18n></strong><button type="button" data-month="1" aria-label="Next month">→</button></div>
+              <div class="weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="days" role="group" aria-labelledby="month-title" data-no-i18n></div>
+              <ul class="legend"><li><i class="open"></i>Available</li><li><i class="closed"></i>Unavailable</li><li><i class="chosen"></i>Selected</li><li><i class="festive"></i>Public holiday</li></ul>
+            </div>
+            <div>
+            <fieldset class="pills slots"><legend>Start time</legend><div data-no-i18n></div></fieldset>
+            <p class="error" id="e-slot" data-no-i18n></p>
+            </div>
+            </div>
+          </div>
+
+          <div class="step" data-step="3" hidden>
+            <h3 tabindex="-1">Contact and review</h3>
+            <div class="cols">
+              <div>
+                <h4>Your details</h4>
+                <div class="fields pair">
+                  <label>Full name<input name="name" autocomplete="name" maxlength="80"><span class="error" id="e-name" data-no-i18n></span></label>
+                  <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"><span class="error" id="e-phone" data-no-i18n></span></label>
+                  <label class="wide">Email<input name="email" type="email" autocomplete="email" maxlength="120"><span class="error" id="e-email" data-no-i18n></span></label>
+                  <label class="wide">Additional instructions<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+                </div>
+                <p class="simulated">This is a request draft, not a confirmed reservation. Availability and prices are simulated.</p>
+                <button class="button" type="submit">Prepare request email</button>
+                <button class="button line dark" type="button" data-print>Print or save as PDF</button>
+                <p id="planner-status" role="status" data-no-i18n></p>
+              </div>
+              <div>
+                <h4>Booking summary</h4>
+                <dl class="summary" data-no-i18n></dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-nav"><button type="button" class="button line dark" data-back hidden>Back</button><button type="button" class="button" data-next>Continue</button></div>
+        </form>
+
+        <aside class="receipt" aria-label="Estimate">
+          <p class="kicker">Demo estimate</p>
+          <p class="total" aria-live="polite" data-no-i18n></p>
+          <p class="per" data-no-i18n></p>
+          <p class="duration" data-no-i18n></p>
+          <details open><summary>Itemized price</summary><ul data-no-i18n></ul></details>
+          <p class="fine">Illustrative prices in EUR. Not an offer.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <header class="section-head reveal"><p class="kicker">FAQ</p><h2 id="faq-title">Before you <em>ask</em></h2></header>
+      <div>
+        <details><summary>Is PureSpace a real company?</summary><p>No. It is a portfolio demonstration. No cleaning is offered, and no booking is confirmed.</p></details>
+        <details><summary>Do I need to be at home?</summary><p>In this demo scenario, access arrangements would be agreed when a booking is confirmed.</p></details>
+        <details><summary>Are supplies included?</summary><p>The demo price assumes standard supplies and equipment. Special products can be noted in the instructions.</p></details>
+        <details><summary>How is the estimate calculated?</summary><p>From the service, size, rooms, extras, stairs, carrying distance, parking, frequency and transport zone. Each line is shown in the planner.</p></details>
+        <details><summary>Why can’t I pick some dates?</summary><p>Days can be closed, outside your zone’s schedule, too short for the estimated visit, or randomly marked busy by the simulation.</p></details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Say <em>hello</em></h2>
+        <p>Placeholder details for the demo.</p>
+        <dl>
+          <dt>Phone</dt><dd><a data-href="phone" data-text="phone" href="tel:+359000000000">+359 000 000 000</a></dd>
+          <dt>Email</dt><dd><a data-href="email" data-text="email" href="mailto:hello@purespace.example">hello@purespace.example</a></dd>
+          <dt>Hours</dt><dd data-text="hours">Monday to Saturday, 08:00–18:00</dd>
+        </dl>
+      </div>
+      <div>
+        <noscript><p>The message form needs JavaScript. Please use the email address shown here.</p></noscript>
+        <form id="quote-form" novalidate>
+          <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="m-name"><p class="error" id="m-name" data-no-i18n></p>
+          <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="m-email"><p class="error" id="m-email" data-no-i18n></p>
+          <label for="f-message">Message</label><textarea id="f-message" name="message" rows="4" required maxlength="1000" aria-describedby="m-message"></textarea><p class="error" id="m-message" data-no-i18n></p>
+          <button class="button" type="submit">Prepare email</button>
+          <p class="fine">Opens a draft in your email app. Nothing is sent or stored by this website.</p>
+          <p id="form-status" role="status" data-no-i18n></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="print-sheet" data-no-i18n aria-hidden="true"></div>
+
+  <footer>
+    <p class="wordmark" aria-hidden="true">PureSpace</p>
+    <p><strong data-text="name">PureSpace Cleaning</strong> is a fictional business created for a portfolio project.</p>
+    <p>Photos: CC0 sources, plus “job” photos by <a href="https://commons.wikimedia.org/wiki/File:Cleaners_(68409171).jpeg">Myfreeweb</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Cooking_in_a_kitchen_with_vegetables_and_a_handheld_kitchen_appliance_on_a_wooden_table.jpg">Shixart1985</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), cropped and resized. Fonts: Manrope and Fraunces (OFL). Map: Leaflet; data © OpenStreetMap contributors.</p>
+  </footer>
+</body>
+</html>
